@@ -4,7 +4,21 @@ import { ChatInterface } from '@/components/coach/ChatInterface'
 import { SkillSelector } from '@/components/coach/SkillSelector'
 import { SkillType, SKILL_METADATA } from '@/lib/skills/systemPrompts'
 
-const VALID_SKILLS: SkillType[] = ['cover-letter', 'resume', 'mock-interview', 'strategy']
+const VALID_SKILLS: SkillType[] = [
+  'auto',
+  'cover-letter',
+  'resume',
+  'mock-interview',
+  'strategy',
+  'company-research',
+  'ncs',
+  'job-search',
+  'salary',
+  'portfolio',
+  'tracker',
+  'review',
+  'retro',
+]
 
 interface CoachSkillPageProps {
   params: { skill: string }
