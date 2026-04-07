@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobStack — AI 취업 코칭</title>
+  <meta name="description" content="4년간 60건+ 자소서 첨삭 경험을 AI로. 전문 취업 튜터에게 1:1 코칭 받는 경험.">
+  <meta property="og:title" content="JobStack — AI 취업 코칭">
+  <meta property="og:description" content="취업 준비, 혼자 하지 마세요.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #1A1A2E;
+      --accent: #F59E0B;
+      --accent-dark: #D97706;
+      --accent-light: #FCD34D;
+      --white-10: rgba(255,255,255,0.10);
+      --white-20: rgba(255,255,255,0.20);
+      --white-40: rgba(255,255,255,0.40);
+      --white-60: rgba(255,255,255,0.60);
+      --white-70: rgba(255,255,255,0.70);
+      --white-80: rgba(255,255,255,0.80);
+    }
+
+    html {
+      font-family: "Pretendard Variable", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--primary);
+      color: #fff;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Layout */
+    .container { max-width: 1152px; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 1.5rem;
+      max-width: 1152px;
+      margin: 0 auto;
+      animation: fadeDown 0.4s ease-out;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .logo-icon {
+      width: 2rem; height: 2rem;
+      background: var(--accent);
+      border-radius: 0.5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.875rem;
+    }
+    .logo-text { font-size: 1.125rem; font-weight: 600; }
+    .header-nav { display: flex; align-items: center; gap: 0.75rem; }
+    .btn-ghost {
+      font-size: 0.875rem;
+      color: var(--white-70);
+      padding: 0.5rem 0.75rem;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: #fff; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: background 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-primary-lg {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0.875rem 1.75rem;
+      border-radius: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+    .btn-primary-lg:hover { background: var(--accent-dark); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 4rem 1.5rem 5rem;
+      max-width: 1152px;
+      margin: 0 auto;
+      animation: fadeUp 0.5s ease-out 0.1s both;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--white-10);
+      color: var(--white-80);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.375rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--white-20);
+      margin-bottom: 1.5rem;
+    }
+    .badge-dot { width: 0.5rem; height: 0.5rem; background: var(--accent); border-radius: 50%; }
+    h1 {
+      font-size: clamp(2.25rem, 6vw, 3.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .text-accent { color: var(--accent); }
+    .hero-sub {
+      color: var(--white-70);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+      max-width: 42rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .typewriter-wrap {
+      color: var(--white-60);
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      margin-bottom: 1rem;
+    }
+    .typewriter {
+      color: var(--accent);
+      font-weight: 600;
+      border-right: 2px solid var(--accent);
+      animation: blink 0.75s step-end infinite;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 4rem;
+    }
+    @media (min-width: 640px) {
+      .cta-group { flex-direction: row; justify-content: center; }
+    }
+    .btn-secondary {
+      color: var(--white-60);
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .btn-secondary:hover { color: #fff; }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      animation: fadeUp 0.5s ease-out 0.3s both;
+    }
+    @media (min-width: 640px) {
+      .stats { flex-direction: row; justify-content: center; gap: 3rem; }
+    }
+    .stat-value { font-size: 1.875rem; font-weight: 700; color: var(--accent); margin-bottom: 0.25rem; }
+    .stat-label { color: var(--white-60); font-size: 0.875rem; }
+
+    /* Sections */
+    section { padding: 0 1.5rem 5rem; max-width: 1152px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 2.5rem; }
+    h2 { font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; margin-bottom: 0.75rem; }
+    .section-sub { color: var(--white-60); font-size: 0.875rem; }
+
+    /* Before/After Cards */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+    @media (min-width: 768px) { .grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    @media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 768px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: var(--white-10);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(245,158,11,0.4); }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+    .card-label { color: var(--white-60); font-size: 0.875rem; font-weight: 500; }
+    .tag {
+      background: rgba(245,158,11,0.2);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.625rem;
+      border-radius: 9999px;
+    }
+    .before-box {
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 0.75rem;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .before-label {
+      color: #f87171;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+    }
+    .before-text { color: var(--white-70); font-size: 0.875rem; line-height: 1.6; }
+    .after-box {
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.2);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+    .after-label {
+      color: #4ade80;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 0.375rem;
+    }
+    .after-text { color: #fff; font-size: 0.875rem; line-height: 1.6; font-weight: 500; }
+
+    /* Skill Cards */
+    .skill-icon {
+      width: 2.25rem; height: 2.25rem;
+      background: rgba(245,158,11,0.2);
+      border-radius: 0.5rem;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 0.75rem;
+      font-size: 1rem;
+    }
+    .skill-title { font-weight: 600; font-size: 0.875rem; margin-bottom: 0.25rem; }
+    .skill-desc { color: var(--white-50, rgba(255,255,255,0.5)); font-size: 0.75rem; }
+
+    /* Testimonials */
+    .stars { display: flex; align-items: center; gap: 0.25rem; margin-bottom: 1rem; }
+    .star { color: var(--accent); font-size: 0.875rem; }
+    .testimonial-quote { color: var(--white-80); font-size: 0.875rem; line-height: 1.7; margin-bottom: 1rem; }
+    .testimonial-divider { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem; }
+    .testimonial-name { font-weight: 600; font-size: 0.875rem; }
+    .testimonial-result { color: var(--accent); font-size: 0.75rem; margin-top: 0.125rem; }
+
+    /* CTA Box */
+    .cta-box {
+      background: var(--white-10);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 1.5rem;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    @media (min-width: 768px) { .cta-box { padding: 3.5rem; } }
+    .cta-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .cta-perks {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      color: var(--white-40);
+      font-size: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .perk { display: flex; align-items: center; gap: 0.25rem; }
+    .perk-check { color: var(--accent); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--white-40, rgba(255,255,255,0.4));
+      font-size: 0.75rem;
+    }
+
+    /* Demo Banner */
+    .demo-banner {
+      background: rgba(245,158,11,0.15);
+      border-bottom: 1px solid rgba(245,158,11,0.3);
+      padding: 0.625rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--accent-light);
+    }
+    .demo-banner strong { font-weight: 700; }
+
+    /* Animations */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-1rem); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(1.25rem); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blink {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: var(--accent); }
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(1.5rem);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sign-up modal placeholder */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #1e1e35;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 1.25rem;
+      padding: 2.5rem;
+      width: min(90vw, 420px);
+      text-align: center;
+      animation: fadeUp 0.3s ease-out;
+    }
+    .modal h3 { font-size: 1.375rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .modal p { color: var(--white-60); font-size: 0.875rem; margin-bottom: 1.5rem; line-height: 1.7; }
+    .modal-close {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white-60);
+      font-size: 0.875rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .modal-close:hover { border-color: rgba(255,255,255,0.4); color: #fff; }
+    .modal-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #24292e;
+      color: #fff;
+      font-size: 0.875rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.625rem;
+      margin-bottom: 0.75rem;
+      transition: opacity 0.2s;
+    }
+    .modal-github:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+
+  <!-- Demo Banner -->
+  <div class="demo-banner">
+    🚧 <strong>데모 버전</strong> — 실제 서비스는 API 키 설정 후 배포 예정입니다.
+    소스코드: <a href="https://github.com/thesun4sky/jobstack-webapp" target="_blank" style="color:var(--accent-light);text-decoration:underline;">GitHub ↗</a>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">✨</div>
+      <span class="logo-text">JobStack</span>
+    </div>
+    <nav class="header-nav">
+      <span class="btn-ghost">로그인</span>
+      <button class="btn-primary" onclick="openModal()">무료 시작</button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="badge">
+      <div class="badge-dot"></div>
+      4년간 60건+ 자소서 첨삭 경험을 AI로
+    </div>
+
+    <h1>
+      취업 준비,<br>
+      <span class="text-accent">혼자 하지 마세요</span>
+    </h1>
+
+    <div class="typewriter-wrap">
+      <span id="typewriter" class="typewriter"></span>
+      <span style="margin-left:0.5rem;"> 지금 바로 코칭 받기</span>
+    </div>
+
+    <p class="hero-sub">
+      전문 취업 튜터에게 1:1 코칭 받는 경험을 AI로.<br>
+      자소서부터 면접까지, 검증된 프레임워크로 함께합니다.
+    </p>
+
+    <div class="cta-group">
+      <button class="btn-primary-lg" onclick="openModal()">
+        무료로 시작하기 →
+      </button>
+      <span class="btn-secondary">이미 계정이 있어요</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-value">60건+</div>
+        <div class="stat-label">자소서 첨삭 경험</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">4년</div>
+        <div class="stat-label">커리어 코칭 경력</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">13가지</div>
+        <div class="stat-label">전문 코칭 스킬</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Before / After -->
+  <section class="fade-up">
+    <div class="section-header">
+      <h2>이런 차이가 납니다</h2>
+      <p class="section-sub">실제 첨삭 사례 기반</p>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">자기소개서 첫 문장</span>
+          <span class="tag">결론부터</span>
+        </div>
+        <div class="before-box">
+          <div class="before-label">✕ Before</div>
+          <p class="before-text">저는 어릴 때부터 IT에 관심이 많아 개발자가 되고 싶었습니다.</p>
+        </div>
+        <div class="after-box">
+          <div class="after-label">✓ After</div>
+          <p class="after-text">3개월 만에 MAU 2만을 달성한 사이드 프로젝트로 카카오 해커톤 최우수상을 받았습니다.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <span class="card-label">성과 서술</span>
+          <span class="tag">수치화</span>
+        </div>
+        <div class="before-box">
+          <div class="before-label">✕ Before</div>
+          <p class="before-text">팀원들과 협력하여 좋은 결과를 냈습니다.</p>
+        </div>
+        <div class="after-box">
+          <div class="after-label">✓ After</div>
+          <p class="after-text">4인 팀에서 API 응답속도를 2.1초→0.8초로 개선, 이탈률 34% 감소에 기여했습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="fade-up">
+    <div class="section-header">
+      <h2>취업 준비의 모든 영역</h2>
+      <p class="section-sub">13가지 전문 코칭 스킬</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="skill-icon">📄</div>
+        <div class="skill-title">자기소개서 코칭</div>
+        <div class="skill-desc">결이요 프레임워크 + 7가지 실수 진단</div>
+      </div>
+      <div class="card">
+        <div class="skill-icon">📋</div>
+        <div class="skill-title">이력서 최적화</div>
+        <div class="skill-desc">ATS 키워드 + 수치화</div>
+      </div>
+      <div class="card">
+        <div class="skill-icon">💬</div>
+        <div class="skill-title">모의면접</div>
+        <div class="skill-desc">인성/기술/PT 실전 연습</div>
+      </div>
+      <div class="card">
+        <div class="skill-icon">🎯</div>
+        <div class="skill-title">취업 전략</div>
+        <div class="skill-desc">맞춤형 로드맵 설계</div>
+      </div>
+      <div class="card">
+        <div class="skill-icon">🏢</div>
+        <div class="skill-title">기업 분석</div>
+        <div class="skill-desc">"이미 팀원처럼" 준비</div>
+      </div>
+      <div class="card">
+        <div class="skill-icon">✨</div>
+        <div class="skill-title">NCS · 연봉협상 · 포트폴리오</div>
+        <div class="skill-desc">취업 준비의 모든 것</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="fade-up">
+    <div class="section-header">
+      <h2>실제 합격자 후기</h2>
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star">★</span><span class="star">★</span>
+      </div>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-quote">"자소서 첫 문장부터 달라졌어요. 면접관이 궁금해할 내용을 배치하는 방법을 처음 배웠습니다."</p>
+        <div class="testimonial-divider">
+          <div class="testimonial-name">박○○</div>
+          <div class="testimonial-result">📈 카카오 서버 개발자 합격</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-quote">"결이요" 프레임워크로 쓰니까 서류 통과율이 올랐어요. 막막했던 자소서가 방향이 잡혔습니다."</p>
+        <div class="testimonial-divider">
+          <div class="testimonial-name">김○○</div>
+          <div class="testimonial-result">📈 네이버 기획자 최종합격</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-quote">"기업 분석 리포트를 보고 면접에서 팀의 고민을 언급했더니 면접관이 깜짝 놀랐다고 했어요."</p>
+        <div class="testimonial-divider">
+          <div class="testimonial-name">이○○</div>
+          <div class="testimonial-result">📈 토스 PM 면접 합격</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="fade-up">
+    <div class="cta-box">
+      <div class="cta-icon">👥</div>
+      <h2>지금 시작하면 무료입니다</h2>
+      <p style="color:var(--white-60);font-size:0.875rem;margin-bottom:0.5rem;">기본 스킬 월 5회 무료 · 신용카드 불필요</p>
+      <p style="color:var(--white-40);font-size:0.75rem;margin-bottom:2rem;">프리미엄은 월 19,900원부터 (무제한 코칭)</p>
+      <button class="btn-primary-lg" onclick="openModal()">
+        무료로 시작하기 →
+      </button>
+      <div class="cta-perks">
+        <span class="perk"><span class="perk-check">✓</span> 가입 1분</span>
+        <span class="perk"><span class="perk-check">✓</span> 바로 코칭 시작</span>
+        <span class="perk"><span class="perk-check">✓</span> 언제든 해지</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 JobStack. 취업 준비의 모든 것.</p>
+    <p style="margin-top:0.5rem;">
+      <a href="https://github.com/thesun4sky/jobstack-webapp" target="_blank" style="color:var(--accent);text-decoration:underline;">GitHub 소스코드 ↗</a>
+    </p>
+  </footer>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div style="font-size:2rem;margin-bottom:1rem;">🚀</div>
+      <h3>곧 오픈합니다!</h3>
+      <p>
+        현재 API 연동 설정 중입니다.<br>
+        서비스가 준비되면 가장 먼저 알려드릴게요.<br><br>
+        소스코드는 GitHub에서 확인하실 수 있습니다.
+      </p>
+      <a href="https://github.com/thesun4sky/jobstack-webapp" target="_blank" class="modal-github">
+        🐙 GitHub에서 소스코드 보기
+      </a>
+      <br>
+      <button class="modal-close" onclick="closeModal()">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    // Typewriter effect
+    const texts = ['자기소개서 첫 문장', '면접 답변 구조', '이력서 수치화', '기업 분석 리포트', '연봉 협상 전략'];
+    let textIdx = 0, charIdx = 0, deleting = false;
+    const el = document.getElementById('typewriter');
+
+    function type() {
+      const current = texts[textIdx];
+      if (!deleting) {
+        el.textContent = current.substring(0, charIdx + 1);
+        charIdx++;
+        if (charIdx === current.length) {
+          deleting = true;
+          setTimeout(type, 1800);
+          return;
+        }
+      } else {
+        el.textContent = current.substring(0, charIdx - 1);
+        charIdx--;
+        if (charIdx === 0) {
+          deleting = false;
+          textIdx = (textIdx + 1) % texts.length;
+          setTimeout(type, 300);
+          return;
+        }
+      }
+      setTimeout(type, deleting ? 45 : 65);
+    }
+    setTimeout(type, 600);
+
+    // Intersection Observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Modal
+    function openModal() {
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
