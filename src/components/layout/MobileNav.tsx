@@ -2,14 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { BarChart2, MessageSquare, FileText, Settings } from 'lucide-react'
+import { BarChart2, MessageSquare, FileText, CreditCard } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const navItems = [
   { href: '/dashboard', label: '홈', icon: BarChart2 },
   { href: '/coach', label: '코칭', icon: MessageSquare },
   { href: '/reports', label: '문서', icon: FileText },
-  { href: '/settings', label: '설정', icon: Settings },
+  { href: '/billing', label: '구독', icon: CreditCard },
 ]
 
 export function MobileNav() {

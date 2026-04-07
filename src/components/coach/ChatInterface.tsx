@@ -3,7 +3,8 @@
 import { useRef, useEffect, useState } from 'react'
 import { useChat } from 'ai/react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Send, RotateCcw } from 'lucide-react'
+import { Send, RotateCcw, Zap } from 'lucide-react'
+import Link from 'next/link'
 import ReactMarkdown from 'react-markdown'
 import { CoachAvatar } from './CoachAvatar'
 import { FileUpload } from './FileUpload'
@@ -22,6 +23,8 @@ export function ChatInterface({ skill }: ChatInterfaceProps) {
   const [fileContent, setFileContent] = useState<string | null>(null)
   const [fileName, setFileName] = useState<string | undefined>()
 
+  const [usageLimitExceeded, setUsageLimitExceeded] = useState(false)
+
   const { messages, input, handleSubmit, handleInputChange, isLoading, reload, setMessages } =
     useChat({
       api: '/api/coach',
@@ -33,6 +36,11 @@ export function ChatInterface({ skill }: ChatInterfaceProps) {
           content: meta.welcomeMessage,
         },
       ],
+      onError: (error) => {
+        if (error.message.includes('429') || error.message.includes('usage_limit')) {
+          setUsageLimitExceeded(true)
+        }
+      },
     })
 
   // Auto-scroll to bottom
@@ -180,6 +188,30 @@ export function ChatInterface({ skill }: ChatInterfaceProps) {
           >
             <span className="font-medium">{fileName}</span>이 첨부된 상태로 대화합니다.
             코치가 문서를 참고하여 답변을 드립니다.
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Usage limit exceeded banner */}
+      <AnimatePresence>
+        {usageLimitExceeded && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="px-6 py-3 bg-accent/10 border-t border-accent/20 flex items-center justify-between gap-3"
+          >
+            <div className="text-xs text-amber-800">
+              <span className="font-semibold">이번 달 무료 코칭을 모두 사용했어요.</span>
+              <span className="ml-1 text-amber-700">프리미엄으로 계속하세요.</span>
+            </div>
+            <Link
+              href="/billing"
+              className="flex items-center gap-1 bg-accent text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-accent-dark transition-colors whitespace-nowrap flex-shrink-0"
+            >
+              <Zap className="w-3 h-3" />
+              업그레이드
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

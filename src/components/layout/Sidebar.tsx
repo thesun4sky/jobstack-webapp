@@ -11,6 +11,7 @@ import {
   Settings,
   ChevronRight,
   Sparkles,
+  CreditCard,
 } from 'lucide-react'
 import { UserButton } from '@clerk/nextjs'
 import { cn } from '@/lib/utils'
@@ -20,6 +21,7 @@ const navItems = [
   { href: '/coach', label: 'AI 코칭', icon: MessageSquare },
   { href: '/reports', label: '문서함', icon: FileText },
   { href: '/job-search', label: '채용 정보', icon: Search },
+  { href: '/billing', label: '구독 관리', icon: CreditCard },
 ]
 
 export function Sidebar() {
